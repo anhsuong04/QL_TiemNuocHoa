@@ -1,0 +1,92 @@
+﻿@model IEnumerable<BaiTapLonWeb.Areas.admin.Models.CategoryAdmin>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+
+
+@section naviheader{
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+        </li>
+    </ul>
+}
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Quản Lý Doanh Mục</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="fas fa-plus-circle"></i> Thêm Mới
+                </a>
+            </div>
+        </div>
+        
+    </div><!-- /.container-fluid -->
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Id)</th>
+                    <th>@Html.DisplayNameFor(model => model.Title)</th>
+                    <th>@Html.DisplayNameFor(model => model.Content)</th>
+                    <th>@Html.DisplayNameFor(model => model.SeoTitle)</th>
+                    <th>@Html.DisplayNameFor(model => model.SeoDescription)</th>
+                    <th>@Html.DisplayNameFor(model => model.SeoKeyWords)</th>
+                    <th>@Html.DisplayNameFor(model => model.CreateAt)</th>
+                    <th>@Html.DisplayNameFor(model => model.CreateBy)</th>
+                    <th>@Html.DisplayNameFor(model => model.UpdateAt)</th>
+                    <th>@Html.DisplayNameFor(model => model.UpdateBy)</th>
+                    <th style="width: 150px;">Actions</th> <!-- Đặt chiều rộng cố định -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Content)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SeoTitle)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SeoDescription)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SeoKeyWords)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CreateAt)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CreateBy)</td>
+                        <td>@Html.DisplayFor(modelItem => item.UpdateAt)</td>
+                        <td>@Html.DisplayFor(modelItem => item.UpdateBy)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Edit" style="margin-right: 5px;">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Details" style="margin-right: 5px;">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Delete">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+   
+
+
+</section>
+<!-- /.content -->

@@ -1,0 +1,96 @@
+﻿@model BaiTapLonWeb.Areas.admin.Models.Customer
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+@section naviheader {
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+        </li>
+    </ul>
+}
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- First name and last name on the same row -->
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <label asp-for="FirstName" class="control-label"></label>
+                    <input asp-for="FirstName" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LastName" class="control-label"></label>
+                    <input asp-for="LastName" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Address and phone on the same row -->
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone" class="control-label"></label>
+                    <input asp-for="Phone" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Email and image on the same row -->
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Image</label>
+
+                    <!-- Hidden input for img, to keep it when no new image is uploaded -->
+                    <input asp-for="Img" class="form-control" style="display:none;" />
+                    <br>
+                    <img src="~/Images/KhachHang/@Model.Img" class="img-fluid rounded" alt="Image" width="300" height="300">
+                    <input class="form-control" type="file" accept="image/gif, image/jpeg, image/png" name="ImageUpload" />
+                </div>
+            </div>
+
+            <!-- Date of birth and password on the same row -->
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <label asp-for="DateOfBirth" class="control-label"></label>
+                    <input asp-for="DateOfBirth" class="form-control" style="border: 1px solid #ccc;" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Cập nhật</button>
+                <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

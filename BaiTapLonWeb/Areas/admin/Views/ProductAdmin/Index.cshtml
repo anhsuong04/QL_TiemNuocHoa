@@ -1,0 +1,232 @@
+﻿@model BaiTapLonWeb.Areas.admin.Models.ProductAdminModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+@section naviheader {
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+        </li>
+    </ul>
+}
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger " style="font-weight: bold">Quản Lý sản phẩm</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="fas fa-plus-circle"></i> Thêm Mới
+                </a>
+            </div>
+        </div>
+
+    </div><!-- /.container-fluid -->
+</section>
+<form asp-action="Index" method="get">
+    <div class="form-actions no-color">
+        <p>
+            Nhập: <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" />
+            <input type="submit" value="Search" class="btn btn-primary" /> |
+            <a asp-action="Index" class="btn btn-outline-dark">Quay lại danh sách đầy đủ</a>
+        </p>
+    </div>
+</form>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th style ="width:50px">
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["IdSortParm"]">
+                    Mã sản phẩm
+                    @if (ViewData["SortColumn"]!.ToString() == "")
+                    {
+                        <span>&darr;</span>
+                        // mũi tên đi xuống
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "id_desc")
+                    {
+
+                        <span>&uarr;</span>
+                        // mũi tên đi lên
+                    }
+                </a>
+            </th>
+            <th>
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["TitleSortParm"]">
+                    Tên sản phẩm
+                    @if (ViewData["SortColumn"]!.ToString() == "title")
+                    {
+                        <span>&uarr;</span>
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "title_desc")
+                    {
+                        <span>&darr;</span>
+                    }
+                </a>
+            </th>
+            <th>Mã nhà cung cấp</th>
+            <th>Nội dung</th>
+            <th>Chi tiết</th>
+            <th>Hình ảnh</th>
+            <th>
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["PriceSortParm"]">
+                    Giá
+                    @if (ViewData["SortColumn"]!.ToString() == "price")
+                    {
+                        <span>&uarr;</span>
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "price_desc")
+                    {
+                        <span>&darr;</span>
+                    }
+                </a>
+            </th>
+            <th>
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["PriceSortParm"]">
+                    Giảm giá
+                    @if (ViewData["SortColumn"]!.ToString() == "pricesale")
+                    {
+                        <span>&uarr;</span>
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "pricesale_desc")
+                    {
+                        <span>&darr;</span>
+                    }
+                </a>
+            </th>
+            <th>Mã loại sản phẩm</th>
+            <th>
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["RateSortParm"]">
+                    Số lượng
+                    @if (ViewData["SortColumn"]!.ToString() == "quantity")
+                    {
+                        <span>&uarr;</span>
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "quantity")
+                    {
+                        <span>&darr;</span>
+                    }
+                </a>
+            </th>
+            <th>
+                <a asp-controller="ProductAdmin" asp-action="Index"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["RateSortParm"]">
+                    Đánh giá
+                    @if (ViewData["SortColumn"]!.ToString() == "rate")
+                    {
+                        <span>&uarr;</span>
+                    }
+                    @if (ViewData["SortColumn"]!.ToString() == "rate_desc")
+                    {
+                        <span>&darr;</span>
+                    }
+                </a>
+            </th>
+            <th>Tạo lúc</th>
+            <th>Tạo bởi</th>
+            <th>Cập nhật lúc</th>
+            <th>Cập nhất bởi</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ProductAdmins)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.SupplierId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Content)</td>
+                <td>
+                    <span style="line-height:1.5rem; height:4.5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;  overflow: hidden;">
+                    @Html.DisplayFor(modelItem => item.Detail)</td>
+                <td><img src="~/Images/SanPham/@item.Img" class="img-fluid " style="width:100px; height: 60px; object-fit:contain" /></td>
+                <td>@item.Price.ToString("#,##0 VND")</td>
+                <td>@item.PriceSale.ToString("#,##0 VND")</td>
+                <td>@Html.DisplayFor(modelItem => item.CategoryId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>@Html.DisplayFor(modelItem => item.Rate)</td>
+                <td>@Html.DisplayFor(modelItem => item.CreateAt)</td>
+                <td>@Html.DisplayFor(modelItem => item.CreateBy)</td>
+                <td>@Html.DisplayFor(modelItem => item.UpdateAt)</td>
+                <td>@Html.DisplayFor(modelItem => item.UpdateBy)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Details">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- Pagination Start-->
+<div class="col-12">
+    <div class="pagination d-flex justify-content-center mt-5">
+        <!--Button Previous-->
+        @if (Model.CurrentPageIndex > 1)
+        {
+            <a asp-controller="ProductAdmin" asp-action="index"
+               asp-route-page="@(Model.CurrentPageIndex -1)"
+               asp-route-searchString="@ViewData["CurrentFilter"]"
+               asp-route-sortOrder="@ViewData["SortColumn"]"
+               class="btn btn-outline-dark mx-2">
+                &laquo;
+            </a>
+        }
+
+        @for (int i = 1; i <= Model.PageCount; i++)
+        {
+            @if (i != Model.CurrentPageIndex)
+            {
+                <a asp-controller="ProductAdmin" asp-action="index"
+                   asp-route-page="@i"
+                   asp-route-searchString="@ViewData["CurrentFilter"]"
+                   asp-route-sortOrder="@ViewData["SortColumn"]"
+                   class="btn btn-outline-dark mx-2">
+                    @i
+                </a>
+            }
+            else
+            {
+                //Current Page
+                <a class="btn btn btn-outline-dark active mx-2">@i</a>
+            }
+        }
+        <!-- Button Next -->
+        @if (Model.PageCount != Model.CurrentPageIndex)
+        {
+            <a asp-controller="ProductAdmin" asp-action="index"
+               asp-route-page="@(Model.CurrentPageIndex + 1)"
+               asp-route-searchString="@ViewData["CurrentFilter"]"
+               asp-route-sortOrder="@ViewData["SortColumn"]"
+               class="btn btn-outline-dark mx-2">
+                &raquo;
+            </a>
+        }
+    </div>
+</div>
+<!-- Pagination End-->

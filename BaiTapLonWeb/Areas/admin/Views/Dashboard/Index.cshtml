@@ -1,0 +1,97 @@
+﻿@model BaiTapLonWeb.Areas.admin.Models.Dashboard
+
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+}
+
+@section naviheader {
+    <!-- Liên kết thanh điều hướng -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+        </li>
+    </ul>
+}
+
+<div class="container">
+    <h2>Dashboard</h2>
+    <div class="row">
+       
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h4>Sản phẩm</h4>
+                    <h3>@Model.ProductCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h4>Loại sản phẩm</h4>
+                    <h3>@Model.CategoryCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light text-white">
+                <div class="card-body">
+                    <h4>Thương hiệu</h4>
+                    <h3>@Model.SupplierCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h4>Tài khoản</h4>
+                    <h3>@Model.CustomerCount</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h3> in 2025</h3>
+    <div class="row">
+        <div class="col-md-6">
+            <canvas id="revenueChart"></canvas>
+        </div>
+        <div class="col-md-6">
+            <canvas id="paymentsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Revenue Chart
+    var revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    var revenueChart = new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Revenue',
+                data: @Html.Raw(Json.Serialize(Model.MonthlyRevenue)),
+                borderColor: 'green',
+                fill: false
+            }]
+        }
+    });
+
+    // Payments Chart
+    var paymentsCtx = document.getElementById('paymentsChart').getContext('2d');
+    var paymentsChart = new Chart(paymentsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Payments',
+                data: @Html.Raw(Json.Serialize(Model.MonthlyPayments)),
+                borderColor: 'blue',
+                fill: false
+            }]
+        }
+    });
+</script>

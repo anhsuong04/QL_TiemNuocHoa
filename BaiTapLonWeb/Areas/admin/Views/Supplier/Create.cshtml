@@ -1,0 +1,99 @@
+﻿@model BaiTapLonWeb.Areas.admin.Models.Supplier
+
+@{
+    ViewData["Title"] = "Create";
+}
+@section naviheader {
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a class="nav-link" asp-area="admin" asp-controller="Supplier" asp-action="Index">Doanh mục</a>
+        </li>
+    </ul>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        <strong>Information: </strong> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close float-end" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row justify-content-start mt-4">
+    <div class="col-12">
+        <!-- Thay col-md-6 hoặc col-md-8 bằng col-12 để chiếm toàn bộ chiều rộng màn hình -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <h1 h1 class="text-danger " style="font-weight: bold">Thêm mới nhà cung cấp</h1>
+                    <!-- Hàng đầu tiên: Tiêu đề và Nội dung -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Title" class="form-label">Tiêu đề</label>
+                                <input asp-for="Title" class="form-control" />
+                                <span asp-validation-for="Title" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Hình ảnh</label>
+                                <input type="file" name="Img" class="form-control-file" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hàng thứ hai: Biểu tượng và Tiêu đề Seo -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Phone" class="form-label">Số điện thoại</label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hàng thứ tư: Người tạo và Người cập nhật -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="CreateBy" class="form-label">Người tạo</label>
+                                <input asp-for="CreateBy" class="form-control" />
+                                <span asp-validation-for="CreateBy" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút Submit -->
+                    <div class="form-group">
+                        <input type="submit" value="Tạo mới" class="btn btn-primary px-4" />
+                        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

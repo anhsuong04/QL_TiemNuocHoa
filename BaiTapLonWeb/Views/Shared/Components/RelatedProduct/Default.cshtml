@@ -1,0 +1,29 @@
+﻿@model List<BaiTapLonWeb.Models.Product>
+
+<div class="related-products">
+    <h3>Sản phẩm liên quan</h3>
+    <div class="product-list row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-3 product-item">
+                <div class="card">
+                    <img src="~/Images/SanPham/@product.Img" class="card-img-top" alt="@product.Title">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Title</h5>
+                        <p class="fw-bold me-2 text-danger text-decoration-line-through ">@product.Price.ToString("#,##0 VND")</p>
+                        <p class="fw-bold me-2 ">@product.PriceSale.ToString("#,##0 VND")</p>
+                        <div>
+                             <i class="fa fa-star text-danger"></i>
+                             <i class="fa fa-star text-danger"></i>
+                             <i class="fa fa-star text-danger"></i>
+                             <i class="fa fa-star text-danger"></i>
+                              <i class="fa fa-star"></i>
+                        </div>
+
+                        <a href="/Product/Detail/@product.Id" class="btn btn-danger">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
