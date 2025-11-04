@@ -11,6 +11,7 @@ namespace BaiTapLonWeb.Controllers
     public class CustomerController : Controller
     {
         CustomerDAL customerDAL = new CustomerDAL();
+        PaymentDAL paymentDAL = new PaymentDAL();
         private readonly MailHelper _mailHelper;
 
         public CustomerController(MailHelper mailHelper)
@@ -96,6 +97,46 @@ namespace BaiTapLonWeb.Controllers
                 Console.WriteLine("Update Customer Fail");
                 TempData["ProfileErrorMessage"] = "Lỗi hệ thống";
                 return RedirectToAction("Profile");
+            }
+        }
+        public IActionResult OrderHistory()
+        {
+            try
+            {
+                string? idTam = HttpContext.User.FindFirstValue("CustomerId");
+                if (idTam == null)
+                {
+                    return RedirectToAction("SignIn");
+                }
+
+                int idCustomer = Convert.ToInt32(idTam!);
+
+                // Lấy danh sách đơn hàng của khách
+                var orders = paymentDAL.GetPaymentsByCustomerId(idCustomer);
+
+                // Nếu không có đơn hàng, có thể trả về View với danh sách rỗng hoặc thông báo
+                return View(orders);
+            }
+            catch (Exception)
+            {
+                return Redirect("/404");
+            }
+        }
+        public IActionResult OrderDetail(int id)
+        {
+            try
+            {
+                var model = paymentDAL.GetPaymentDetailById(id);
+
+                if (model == null)
+                    TempData["ErrorMessage"] = "Không tìm thấy đơn hàng";
+
+
+                return View(model);
+            }
+            catch
+            {
+                return Redirect("/404");
             }
         }
         #region SIGN_UP

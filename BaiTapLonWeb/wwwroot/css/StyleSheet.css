@@ -27,7 +27,17 @@
 }
 /*** Spinner End ***/
 
-
+.product-card {
+    background: #fff; /* nền trắng */
+    border: 2px solid #ff69b4; /* viền hồng */
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.product-card:hover {
+    background: #ffe6f0; /* nền hồng nhạt khi hover */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
 /*** Button Start ***/
 .btn {
     font-weight: 600;

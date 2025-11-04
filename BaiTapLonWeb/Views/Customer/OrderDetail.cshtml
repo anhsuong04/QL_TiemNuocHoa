@@ -1,0 +1,41 @@
+﻿@model BaiTapLonWeb.Models.PaymentDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<h2 class="mb-4">Chi tiết đơn hàng #@Model.Payment!.Id</h2>
+
+<div class="card p-4 rounded-4 shadow mb-4">
+    <h5>Thông tin đơn hàng:</h5>
+    <p><strong>Họ tên:</strong> @Model.Payment.FirstName @Model.Payment.LastName</p>
+    <p><strong>Email:</strong> @Model.Payment.Email</p>
+    <p><strong>SĐT:</strong> @Model.Payment.Phone</p>
+    <p><strong>Ngày mua:</strong> @Model.Payment.CreateAt.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Tổng tiền:</strong> @Model.Payment.Total.ToString("N0") VNĐ</p>
+</div>
+
+<div class="card p-4 rounded-4 shadow">
+    <h5>Chi tiết sản phẩm:</h5>
+    <table class="table table-bordered text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("N0") VNĐ</td>
+                    <td>@item.Total.ToString("N0") VNĐ</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

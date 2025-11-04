@@ -11,7 +11,7 @@ namespace BaiTapLonWeb.Areas.admin.DAL
         public List<Payment> getAll()
         {
             connect.openConnection();
-            List<Payment> payments = new List<Payment>();
+            List<Payment> Payments = new List<Payment>();
 
             using (SqlCommand command = new SqlCommand())
             {
@@ -35,7 +35,7 @@ namespace BaiTapLonWeb.Areas.admin.DAL
                 {
                     // Tìm hoặc tạo đối tượng Payment
                     int paymentId = Convert.ToInt32(reader["PaymentId"]);
-                    Payment payment = payments.FirstOrDefault(p => p.Id == paymentId) ?? new Payment
+                    Payment payment = Payments.FirstOrDefault(p => p.Id == paymentId) ?? new Payment
                     {
                         Id = Convert.ToInt32(reader["PaymentId"]),
                         CustomerId = Convert.ToInt32(reader["CustomerId"]),
@@ -48,9 +48,9 @@ namespace BaiTapLonWeb.Areas.admin.DAL
                         Total = Convert.ToDecimal(reader["PaymentTotal"]),
                     };
 
-                    if (!payments.Contains(payment))
+                    if (!Payments.Contains(payment))
                     {
-                        payments.Add(payment);
+                        Payments.Add(payment);
                     }
 
                     // Thêm chi tiết đơn hàng vào Payment
@@ -77,7 +77,7 @@ namespace BaiTapLonWeb.Areas.admin.DAL
             }
 
             connect.closeConnection();
-            return payments;
+            return Payments;
         }
         public List<Payment> getPayment_Pagination(int pageIndex, int pageSize, string? searchString)
         {

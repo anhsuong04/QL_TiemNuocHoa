@@ -1,7 +1,6 @@
-﻿using BaiTapLonWeb.Areas.admin.DAL;
-using BaiTapLonWeb.Areas.admin.Models;
-using BaiTapLonWeb.DAL;
+﻿using BaiTapLonWeb.Areas.admin.Models;
 using Microsoft.AspNetCore.Authorization;
+using BaiTapLonWeb.Areas.admin.DAL;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using static BaiTapLonWeb.Areas.admin.Models.Payment;
@@ -12,7 +11,7 @@ namespace BaiTapLonWeb.Areas.admin.Controllers
     [Authorize(Roles = "Administrator")]
     public class PaymentController : Controller
     {
-        PaymentDAL paymentDAL = new PaymentDAL();
+        PaymentDAL payMentDAL = new PaymentDAL();
         public ActionResult Index(int page = 1, string searchString = "")
         {
             //Khai báo số lượng Row trong 1 trang
@@ -23,10 +22,10 @@ namespace BaiTapLonWeb.Areas.admin.Controllers
 
             // Lấy danh sách Product sau khi phân trang
             List<Payment> payment = new List<Payment>();
-            payment = paymentDAL.getPayment_Pagination(page, pageSize, searchString.Trim());
+            payment = payMentDAL.pa
 
             // Lấy số lượng Row sau khi truy vấn có thêm điều kiện (tìm kiếm)
-            int numRows = paymentDAL.getCountRow_Pagination(page, pageSize, searchString.Trim());
+            int numRows = payMentDAL.getCountRow_Pagination(page, pageSize, searchString.Trim());
 
             //Tính số lượng trang sẽ có (làm tròn lên, vd: 4.3 -> 5)
             double pageCount = (double)numRows / pageSize;
@@ -45,7 +44,7 @@ namespace BaiTapLonWeb.Areas.admin.Controllers
         // GET: PaymentController/Details/5
         public IActionResult Details(int id)
         {
-            List<Payment> payments = paymentDAL.getAll();
+            List<Payment> payments = payMentDAL.getAll();
             Payment payment = payments.FirstOrDefault(p => p.Id == id);
 
             if (payment == null)

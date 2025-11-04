@@ -254,3 +254,34 @@
         });
     }// --------------- Change Quantity With Two Buttons End ---------------
 </script>
+<script>
+    // ----------- Refresh Cart trên Navbar -----------------
+    function refreshCart() {
+        $.ajax({
+            url: '@Url.Action("RefreshCartViewComponent", "Cart")',
+            type: "GET",
+            success: function (data) {
+                $("#cart_view_component").html(data);
+            },
+            error: function () {
+                console.log("Error refreshing cart component");
+            }
+        });
+    }
+
+    // ----------- Thêm sản phẩm vào giỏ hàng -------------
+    function addToCart(productId, quantity = 1) {
+        $.ajax({
+            url: '@Url.Action("AddToCart", "Cart")',
+            type: "POST",
+            data: { id: productId, quantity: quantity },
+            success: function () {
+                refreshCart(); // Cập nhật số lượng trên navbar
+                alert("Thêm sản phẩm vào giỏ hàng thành công!");
+            },
+            error: function (xhr) {
+                alert("Lỗi: " + xhr.responseText);
+            }
+        });
+    }
+</script>

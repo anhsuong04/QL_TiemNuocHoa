@@ -25,6 +25,10 @@
                     <a asp-area="" asp-controller="Customer" asp-action="SignOut" class="text-white font-weight-bold">
                         <small class="text-white mx-2" style="font-weight:bold">Đăng xuất</small>
                     </a>
+                    <a asp-area="" asp-controller="Customer" asp-action="OrderHistory" class="m-3 my-auto text-white font-weight-bold">
+                        Lịch sử mua hàng
+                    </a>
+
                 }
                 else
                 {
@@ -70,10 +74,11 @@
                     }
                 </div>
                 <div class="d-flex m-3 me-0">
-                   
-                    <div cart_view_component>
+
+                    <div id="cart_view_component">
                         @await Component.InvokeAsync("Cart")
                     </div>
+
                   
 
                     <a asp-controller="Customer" asp-action="Profile" class="my-auto">
