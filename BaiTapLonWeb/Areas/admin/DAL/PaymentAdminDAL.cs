@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace BaiTapLonWeb.Areas.admin.DAL
 {
-    public class PaymentDAL
+    public class PaymentAdminDAL
     {
         DbConnect connect = new DbConnect();
 

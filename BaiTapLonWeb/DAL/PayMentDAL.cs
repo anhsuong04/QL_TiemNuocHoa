@@ -7,13 +7,14 @@ public class PaymentDAL
 {
     DbConnect connect = new DbConnect();
 
+    // Lấy danh sách đơn hàng của khách hàng
     public List<Payment> GetPaymentsByCustomerId(int customerId)
     {
         List<Payment> payments = new List<Payment>();
 
         try
         {
-            connect.closeConnection();
+            connect.openConnection();
 
             using (SqlCommand command = new SqlCommand())
             {
@@ -21,10 +22,10 @@ public class PaymentDAL
                 command.CommandType = CommandType.Text;
 
                 string query = @"
-                    SELECT id, customerId, firstName, lastName, phone, email, createAt, total
-                    FROM payment
-                    WHERE customerId = @customerId
-                    ORDER BY createAt DESC";
+                SELECT id, customerId, firstName, lastName, phone, email, createAt, total
+                FROM orders
+                WHERE customerId = @customerId
+                ORDER BY createAt DESC";
 
                 command.CommandText = query;
                 command.Parameters.AddWithValue("@customerId", customerId);
@@ -53,7 +54,6 @@ public class PaymentDAL
         }
         catch (Exception ex)
         {
-            // Log lỗi ra file, hoặc gỡ lỗi tạm thời
             throw new Exception("Lỗi khi lấy danh sách đơn hàng: " + ex.Message);
         }
         finally
@@ -63,50 +63,53 @@ public class PaymentDAL
 
         return payments;
     }
-    public PaymentDetailViewModel? GetPaymentDetailById(int paymentId)
+
+
+    // Lấy chi tiết 1 đơn hàng
+    public PaymentDetailViewModel? GetPaymentDetailById(int orderId)
     {
         try
         {
             connect.openConnection();
             var model = new PaymentDetailViewModel();
 
-            // 1. Lấy thông tin payment
-            string paymentQuery = "SELECT * FROM payment WHERE id = @id";
-            using (SqlCommand cmd = new SqlCommand(paymentQuery, connect.getConnecttion()))
+            // 1. Lấy thông tin đơn hàng
+            string orderQuery = "SELECT * FROM orders WHERE id = @id";
+            using (SqlCommand cmd = new SqlCommand(orderQuery, connect.getConnecttion()))
             {
-                cmd.Parameters.AddWithValue("@id", paymentId);
+                cmd.Parameters.AddWithValue("@id", orderId);
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     if (!reader.Read())
                     {
-                        Console.WriteLine("Không tìm thấy payment với id: " + paymentId);
+                        Console.WriteLine("Không tìm thấy đơn hàng với id: " + orderId);
                         return null;
                     }
 
                     model.Payment = new Payment()
                     {
-                        Id = reader.GetInt32("id"),
-                        CustomerId = reader.GetInt32("customerId"),
+                        Id = Convert.ToInt32(reader["id"]),
+                        CustomerId = Convert.ToInt32(reader["customerId"]),
                         FirstName = reader["firstName"].ToString(),
                         LastName = reader["lastName"].ToString(),
                         Phone = reader["phone"].ToString(),
                         Email = reader["email"].ToString(),
-                        CreateAt = reader.GetDateTime("createAt"),
+                        CreateAt = Convert.ToDateTime(reader["createAt"]),
                         Total = Convert.ToDouble(reader["total"])
                     };
                 }
             }
 
-            // 2. Lấy chi tiết sản phẩm (ĐÃ SỬA TỪ name -> title)
+            // 2. Lấy chi tiết sản phẩm trong đơn hàng
             string detailQuery = @"
             SELECT p.title AS ProductName, d.quantity, d.price, d.total
-            FROM paymentDetail d
+            FROM orderdetails d
             JOIN product p ON d.productId = p.id
-            WHERE d.paymentId = @paymentId";
+            WHERE d.orderId = @orderId";
 
             using (SqlCommand cmd = new SqlCommand(detailQuery, connect.getConnecttion()))
             {
-                cmd.Parameters.AddWithValue("@paymentId", paymentId);
+                cmd.Parameters.AddWithValue("@orderId", orderId);
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -114,8 +117,8 @@ public class PaymentDAL
                         model.Items.Add(new PaymentDetailItem()
                         {
                             ProductName = reader["ProductName"].ToString(),
-                            Quantity = reader.GetInt32("quantity"),
-                            Price = reader.GetInt32("price"),
+                            Quantity = Convert.ToInt32(reader["quantity"]),
+                            Price = Convert.ToInt32(reader["price"]),
                             Total = Convert.ToSingle(reader["total"])
                         });
                     }

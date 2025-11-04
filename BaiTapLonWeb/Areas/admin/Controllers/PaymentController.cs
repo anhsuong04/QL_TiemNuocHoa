@@ -11,7 +11,7 @@ namespace BaiTapLonWeb.Areas.admin.Controllers
     [Authorize(Roles = "Administrator")]
     public class PaymentController : Controller
     {
-        PaymentDAL payMentDAL = new PaymentDAL();
+        PaymentAdminDAL payMentDAL = new PaymentAdminDAL();
         public ActionResult Index(int page = 1, string searchString = "")
         {
             //Khai báo số lượng Row trong 1 trang
@@ -22,7 +22,7 @@ namespace BaiTapLonWeb.Areas.admin.Controllers
 
             // Lấy danh sách Product sau khi phân trang
             List<Payment> payment = new List<Payment>();
-            payment = payMentDAL.pa
+            payment = payMentDAL.getPayment_Pagination(page, pageSize, searchString.Trim());
 
             // Lấy số lượng Row sau khi truy vấn có thêm điều kiện (tìm kiếm)
             int numRows = payMentDAL.getCountRow_Pagination(page, pageSize, searchString.Trim());
